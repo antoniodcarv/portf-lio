@@ -152,7 +152,7 @@ html.en .pt,html.pt .en{display:none}
 @media (max-width:560px){
   .proj-head h1,.proj-head .ano{font-size:12px}
   .proj-head h1{grid-column:1/7}
-  .proj-head .ano{grid-column:7/9;margin-left:0}
+  .proj-head .ano{grid-column:7/13;margin-left:0;justify-self:end}
   .proj-head small{grid-column:1/13;justify-self:start;margin-top:6px}
   .galeria .c3,.galeria .c2{grid-template-columns:minmax(0,1fr)}
   .proj-about{padding:40px 0 80px;font-size:14px;line-height:18px}
@@ -174,7 +174,7 @@ html.en .pt,html.pt .en{display:none}
 .galeria .trio .e{left:66.6%;width:40.5%;top:1%}
 @media (max-width:560px){
   .proj-head h1:has(+.centro){grid-column:1/7}
-  .proj-head .ano.centro{grid-column:7/13;justify-self:start}
+  .proj-head .ano.centro{grid-column:7/13;justify-self:end}
   .galeria .anim{grid-template-columns:minmax(0,1fr)}
 }
 
@@ -188,3 +188,5 @@ html.en .pt,html.pt .en{display:none}
 @media (max-width:560px){
   html.pt .home .hero h1{font-size:34px}
 }
+
+.sobre .texto .box:first-child{margin-top:0}
