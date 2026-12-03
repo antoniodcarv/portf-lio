@@ -1,82 +1,103 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="pt">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Antonio de Carvalho — Artista Multidisciplinar</title>
 <meta name="description" content="Design criativo para marcas legais e pessoas incríveis. Brasília, DF e São Paulo, SP.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="media/favicon.png">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}if(l!=='pt'&&l!=='en')l=/^pt/i.test(navigator.language||'')?'pt':'en';var d=document.documentElement;d.className=l;d.lang=l==='pt'?'pt-BR':'en'})();</script>
 </head>
-<body>
-<header class="nav">
-  <a href="#topo" class="logo"><img src="img/logo.png" alt="Logo"></a>
-  <span class="role">Artista Multidisciplinar</span>
-  <a href="#projetos" class="nav-link">Work &amp; Projects</a>
-  <a href="#sobre" class="nav-link about">About</a>
+<body class="home">
+<header class="nav grid">
+  <a href="index.html" class="logo"><img src="media/logo.svg" alt="Antonio de Carvalho"></a>
+  <span class="role"><span class="pt">Artista Multidisciplinar</span><span class="en">Multidisciplinary Artist</span></span>
+  <a href="index.html#projetos" class="work"><span class="pt">Trabalhos &amp; Projetos</span><span class="en">Work &amp; Projects</span></a>
+  <div class="right">
+    <a href="sobre.html" class="about"><span class="pt">Sobre</span><span class="en">About</span></a>
+    <span class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="pt">PT</button></span>
+  </div>
 </header>
 
-<main id="topo">
+<main>
   <section class="hero">
-    <h1>Creative Design,<br>For Nice Brands &amp;<br>Cool People :)</h1>
-    <img class="cavalos" src="img/cavalos.png" alt="Ilustração de três jóqueis a cavalo">
+    <h1><span class="pt">Design Criativo,<br>Para Marcas Legais &amp;<br>Pessoas Incríveis :)</span><span class="en">Creative Design,<br>For Nice Brands &amp;<br>Cool People :)</span></h1>
+    <div class="cavalos" id="cavalos" aria-hidden="true">
+      <video class="intro" src="media/cavalo-01.webm" autoplay muted playsinline preload="auto"></video>
+      <video class="loop" src="media/cavalo-02.webm" muted loop playsinline preload="auto"></video>
+    </div>
   </section>
 
-  <section class="info" id="sobre">
-    <div class="box">
-      <p>Creative Services:</p>
+  <section class="info grid">
+    <div class="services">
+      <p><span class="pt">Serviços Criativos:</span><span class="en">Creative Services:</span></p>
       <ul>
-        <li>Brand &amp; Visual identity</li>
-        <li>Art Direction</li>
-        <li>Book &amp; Editorial design</li>
-        <li>Packaging Design</li>
-        <li>Website Design</li>
-        <li>Social Media</li>
-        <li>Film &amp; Motion Design</li>
+        <li><span class="pt">Marca &amp; Identidade Visual</span><span class="en">Brand &amp; Visual Identity</span></li>
+        <li><span class="pt">Direção de Arte</span><span class="en">Art Direction</span></li>
+        <li><span class="pt">Design Editorial &amp; de Livros</span><span class="en">Book &amp; Editorial Design</span></li>
+        <li><span class="pt">Design de Embalagens</span><span class="en">Packaging Design</span></li>
+        <li><span class="pt">Web Design</span><span class="en">Website Design</span></li>
+        <li><span class="pt">Redes Sociais</span><span class="en">Social Media</span></li>
+        <li><span class="pt">Filme &amp; Motion Design</span><span class="en">Film &amp; Motion Design</span></li>
       </ul>
     </div>
-    <div>
-      <p>Based in:</p>
+    <div class="based">
+      <p><span class="pt">Baseado em:</span><span class="en">Based in:</span></p>
       <p class="gap">Brasília, DF</p>
       <p>São Paulo, SP</p>
     </div>
-    <div>
-      <p>Social:</p>
-      <p class="gap"><a href="https://instagram.com/">instagram</a></p>
-      <p><a href="https://behance.net/">Behance</a></p>
-      <p><a href="https://linkedin.com/">linkedin</a></p>
+    <div class="social">
+      <p><span class="pt">Redes:</span><span class="en">Social:</span></p>
+      <p class="gap"><a href="https://www.instagram.com/antoniodcarv/" target="_blank" rel="noopener">Instagram</a></p>
+      <p><a href="https://www.behance.net/marcoamoreira6" target="_blank" rel="noopener">Behance</a></p>
+      <p><a href="https://www.linkedin.com/in/marcomoreiracarv/" target="_blank" rel="noopener">LinkedIn</a></p>
     </div>
-    <div>
-      <p><a href="mailto:seuemail@exemplo.com">Contact</a></p>
+    <div class="contact">
+      <p><a href="mailto:antoniodcarv@gmail.com"><span class="pt">Contato</span><span class="en">Contact</span></a></p>
     </div>
   </section>
 
   <section class="projetos" id="projetos">
-    <a class="card" href="#">
-      <img src="img/arquitetura-em-versos.png" alt="Arquitetura Em Versos">
-      <small>Art Direction, Brand Identity, Social Media, Website</small>
+    <a class="card" href="arquitetura-em-versos.html">
+      <video src="media/av-card.webm" autoplay muted loop playsinline width="1080" height="1350"></video>
+      <small><span class="pt">Direção de Arte, Identidade de Marca, Redes Sociais, Website</span><span class="en">Art Direction, Brand Identity, Social Media, Website</span></small>
       <h2>Arquitetura Em Versos</h2>
     </a>
-    <a class="card" href="#">
-      <img src="img/casas.png" alt="Casas Short Film">
-      <small>Storyboarding, Creative Direction, Animation</small>
-      <h2>Casas Short Film</h2>
+    <a class="card" href="lotr.html">
+      <video src="media/lotr-card.webm" autoplay muted loop playsinline width="1440" height="1080"></video>
+      <small><span class="pt">Storyboard, Direção Criativa, Animação</span><span class="en">Storyboarding, Creative Direction, Animation</span></small>
+      <h2><span class="pt">LOTR: Curta de Fã</span><span class="en">LOTR Fan Short Film</span></h2>
     </a>
-    <a class="card" href="#">
-      <img src="img/sismo.png" alt="SISMO">
-      <small>Brand Design, Art Direction, Website, Social Media</small>
-      <h2>SISMO</h2>
-    </a>
-    <a class="card" href="#">
-      <img src="img/lotr.png" alt="LOTR Short Film">
-      <small>Storyboarding, Creative Direction, Animation</small>
-      <h2>LOTR Short Film</h2>
-    </a>
-    <a class="card" href="#">
-      <img src="img/ilustracoes.png" alt="Ilustrações e Animações">
-      <small>Storyboarding, Creative Direction, Animation</small>
-      <h2>Ilustrações &amp; Animações</h2>
+    <a class="card" href="ilustracoes.html">
+      <img src="media/ilustrations-card.png" alt="Ilustrações &amp; Animações" width="951" height="1080">
+      <small><span class="pt">Ilustração &amp; Animação</span><span class="en">Illustration &amp; Animation</span></small>
+      <h2><span class="pt">Ilustrações &amp; Animações</span><span class="en">Illustrations &amp; Animations</span></h2>
     </a>
   </section>
 </main>
+
+<script>
+// Cavalo 01 toca uma vez; ao terminar, Cavalo 02 entra imediatamente e fica em loop.
+(function(){
+  var box=document.getElementById('cavalos'),
+      intro=box.querySelector('.intro'),
+      loop=box.querySelector('.loop'),
+      done=false;
+  function swap(){
+    if(done)return; done=true;
+    loop.currentTime=0;
+    var show=function(){box.classList.add('is-loop');intro.pause();};
+    loop.addEventListener('playing',show,{once:true});
+    var p=loop.play(); if(p&&p.catch)p.catch(show);
+  }
+  intro.addEventListener('ended',swap);
+  intro.addEventListener('error',swap);
+  var p=intro.play(); if(p&&p.catch)p.catch(function(){});
+})();
+</script>
+<script src="site.js"></script>
 </body>
 </html>
