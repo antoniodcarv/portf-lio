@@ -41,9 +41,9 @@ html.en .pt,html.pt .en{display:none}
 .info .based{grid-column:4/7}
 .info .social{grid-column:7/10}
 .info .contact{grid-column:10/13}
-.home .info{font-size:16.5px}
-.home .info .based{margin-left:-8px}
-.home .info .social{margin-left:10px}
+.info{font-size:16.5px}
+.info .based{margin-left:-8px}
+.info .social{margin-left:10px}
 
 /* PROJETOS */
 .projetos{display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px;padding:100px 40px 100px}
@@ -55,8 +55,8 @@ html.en .pt,html.pt .en{display:none}
 /* SOBRE */
 .hero.red{background:#db3e33;color:#fff;padding-bottom:90px}
 .hero.red h1{color:#fff}
-.hero.red .info,.about-page .hero.red .info{padding:0;margin-top:72px;font-size:18px}
-.hero.red .info .services{background:none;padding:0 15px;margin-top:0}
+.hero.red .info,.about-page .hero.red .info{padding:0;margin-top:72px}
+.hero.red .info .services{background:none}
 .sobre{padding-top:48px;align-items:start;font-size:18px;line-height:22px}
 .sobre .telas{grid-column:1/6;width:450px;max-width:100%;margin-left:20px}
 .sobre .telas video{width:100%;height:auto}
@@ -76,18 +76,13 @@ html.en .pt,html.pt .en{display:none}
 /* TABLET */
 @media (max-width:1000px){
   .cavalos{top:160px;width:415px}
-  .home .info{margin-top:147px}
-  .home .info .services{grid-column:1/5}
-  .home .info .based{grid-column:5/8;margin-left:48px}
-  .home .info .social{grid-column:8/10;margin-left:25px}
-  .home .info .contact{grid-column:10/13;margin-left:39px}
+  .info{margin-top:147px}
+  .info .services{grid-column:1/5}
+  .info .based{grid-column:5/8;margin-left:48px}
+  .info .social{grid-column:8/10;margin-left:25px}
+  .info .contact{grid-column:10/13;margin-left:39px}
+  .hero.red h1 br{display:none}
   .card{width:calc((100% - 40px)/3)}
-  .hero.red h1{font-size:64px;line-height:64px}
-  .hero.red .info{row-gap:40px}
-  .hero.red .info .services{grid-column:1/7}
-  .hero.red .info .based{grid-column:7/13}
-  .hero.red .info .social{grid-column:1/7;padding-left:15px}
-  .hero.red .info .contact{grid-column:7/13}
   .sobre .telas{grid-column:1/6;margin-left:0}
   .sobre .texto{grid-column:6/13;margin-left:0;padding-top:0}
   .contato h2{grid-column:1/13;font-size:64px;line-height:64px}
@@ -106,21 +101,20 @@ html.en .pt,html.pt .en{display:none}
   .hero{padding-top:50px}
   .hero h1{font-size:40px;line-height:40px;letter-spacing:-.25px}
   .cavalos{top:72px;width:260px}
-  .info,.home .info{margin-top:124px;row-gap:40px}
-  .home .info,.hero.red .info{font-size:12px}
+  .info{margin-top:124px;row-gap:40px}
+  .info{font-size:12px}
   .info .gap{margin-top:36px}
   .info p+p:not(.gap){margin-top:16px}
-  .home .info .services,.hero.red .info .services{grid-column:1/13}
+  .info .services{grid-column:1/13}
   .info .services ul{margin-top:12px}
-  .home .info .based,.hero.red .info .based{grid-column:1/5;margin-left:0;padding-left:15px}
-  .home .info .social,.hero.red .info .social{grid-column:5/10;margin-left:10px;padding-left:0}
-  .home .info .contact,.hero.red .info .contact{grid-column:10/13;margin-left:0;justify-self:end;padding-right:15px}
+  .info .based{grid-column:1/5;margin-left:0;padding-left:15px}
+  .info .social{grid-column:5/10;margin-left:10px;padding-left:0}
+  .info .contact{grid-column:10/13;margin-left:0;justify-self:end;padding-right:15px}
   .projetos{padding-top:80px;padding-bottom:80px}
   .card{width:100%}
   .card small{font-size:10px}
   .card h2{font-size:14px}
   .hero.red{padding-bottom:50px}
-  .hero.red h1{font-size:32px;line-height:32px}
   .hero.red .info,.about-page .hero.red .info{margin-top:50px}
   .sobre{font-size:14px;line-height:18px;row-gap:30px}
   .sobre .telas,.sobre .texto{grid-column:1/13}
@@ -190,10 +184,7 @@ html.en .pt,html.pt .en{display:none}
 /* Títulos em português: ajuste de corpo para manter as mesmas quebras de linha */
 @media (max-width:1000px){
   html.pt .home .hero h1{font-size:76px}
-  html.pt .hero.red h1{font-size:56px}
 }
 @media (max-width:560px){
   html.pt .home .hero h1{font-size:34px}
-  html.pt .hero.red h1{font-size:32px}
-  html.pt .hero.red h1 br{display:none}
 }
