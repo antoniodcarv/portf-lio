@@ -33,17 +33,15 @@ html.en .pt,html.pt .en{display:none}
 .cavalos.is-loop .intro{visibility:hidden}
 
 /* INFO */
-.info{margin-top:170px;align-items:start}
+.info{margin-top:155px;align-items:start}
 .info .gap{margin-top:26px}
 .info p+p:not(.gap){margin-top:10px}
-.info .services{grid-column:1/4;justify-self:start;background:#eff4f8;border-radius:4px;padding:15px;margin-top:-15px}
-.info .services ul{margin-top:19px}
-.info .based{grid-column:4/7}
-.info .social{grid-column:7/10}
-.info .contact{grid-column:10/13}
+.info .based{grid-column:1/4}
+.info .social{grid-column:4/7}
+.info .contact{grid-column:7/10}
 .info{font-size:16.5px}
-.info .based{margin-left:-8px}
-.info .social{margin-left:10px}
+.info .social{margin-left:-8px}
+.info .contact{margin-left:10px}
 
 /* PROJETOS */
 .projetos{display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px;padding:100px 40px 100px}
@@ -56,16 +54,13 @@ html.en .pt,html.pt .en{display:none}
 .hero.red{background:#db3e33;color:#fff;padding-bottom:90px}
 .hero.red h1{color:#fff}
 .hero.red .info,.about-page .hero.red .info{padding:0;margin-top:72px}
-.hero.red .info .services{background:none}
 .sobre{padding-top:48px;align-items:start;font-size:18px;line-height:22px}
 .sobre .telas{grid-column:1/6;width:450px;max-width:100%;margin-left:20px}
 .sobre .telas video{width:100%;height:auto}
 .sobre .texto{grid-column:6/13;margin-left:-28px;padding-top:18px}
 .sobre .texto>p{padding:0 15px}
 .sobre .texto .box{background:#eff4f8;border-radius:4px;padding:10px 15px;margin:20px 0}
-.sobre .langs{margin-top:32px}
-.sobre .langs+p{margin-top:38px}
-.sobre .langs~p+p{margin-top:8px}
+.sobre .texto p+p{margin-top:20px}
 .contato{padding-top:90px;padding-bottom:190px;align-items:start;font-size:18px}
 .contato h2{grid-column:1/9;font-size:80px;line-height:80px;letter-spacing:-.5px;color:#db3e33}
 .contato div{grid-column:9/13;margin-left:85px;padding-top:25px}
@@ -76,11 +71,10 @@ html.en .pt,html.pt .en{display:none}
 /* TABLET */
 @media (max-width:1000px){
   .cavalos{top:160px;width:415px}
-  .info{margin-top:147px}
-  .info .services{grid-column:1/5}
-  .info .based{grid-column:5/8;margin-left:48px}
-  .info .social{grid-column:8/10;margin-left:25px}
-  .info .contact{grid-column:10/13;margin-left:39px}
+  .info{margin-top:132px}
+  .info .based{grid-column:1/5}
+  .info .social{grid-column:5/8;margin-left:48px}
+  .info .contact{grid-column:8/10;margin-left:25px}
   .hero.red h1 br{display:none}
   .card{width:calc((100% - 40px)/3)}
   .sobre .telas{grid-column:1/6;margin-left:0}
@@ -101,15 +95,13 @@ html.en .pt,html.pt .en{display:none}
   .hero{padding-top:50px}
   .hero h1{font-size:40px;line-height:40px;letter-spacing:-.25px}
   .cavalos{top:72px;width:260px}
-  .info{margin-top:124px;row-gap:40px}
+  .info{margin-top:109px;row-gap:40px}
   .info{font-size:12px}
   .info .gap{margin-top:36px}
   .info p+p:not(.gap){margin-top:16px}
-  .info .services{grid-column:1/13}
-  .info .services ul{margin-top:12px}
-  .info .based{grid-column:1/5;margin-left:0;padding-left:15px}
+  .info .based{grid-column:1/5;margin-left:0}
   .info .social{grid-column:5/10;margin-left:10px;padding-left:0}
-  .info .contact{grid-column:10/13;margin-left:0;justify-self:end;padding-right:15px}
+  .info .contact{grid-column:10/13;margin-left:0;justify-self:end}
   .projetos{padding-top:80px;padding-bottom:80px}
   .card{width:100%}
   .card small{font-size:10px}
