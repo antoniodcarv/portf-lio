@@ -23,15 +23,11 @@ html.en .pt,html.pt .en{display:none}
 
 .hero{position:relative;padding:100px 20px 0}
 .hero h1{font-size:80px;line-height:80px;letter-spacing:-.5px;color:#db3e33}
-.cavalos{position:absolute;z-index:1;left:0;top:115px;width:514px;aspect-ratio:1780/1920;pointer-events:none}
-.cavalos canvas{position:absolute;inset:0;width:100%;height:100%}
-.cavalos video{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0}
-.cavalos.fallback{z-index:-1;mix-blend-mode:multiply;filter:brightness(1.02)}
-.cavalos.fallback canvas{display:none}
-.cavalos.fallback video{inset:0;width:100%;height:100%;opacity:1}
-.cavalos.fallback .loop{visibility:hidden}
-.cavalos.fallback.is-loop .loop{visibility:visible}
-.cavalos.fallback.is-loop .intro{visibility:hidden}
+.cavalos{position:absolute;z-index:-1;left:0;top:115px;width:514px;aspect-ratio:1780/1920;pointer-events:none}
+.cavalos video{position:absolute;inset:0;width:100%;height:100%}
+.cavalos .loop{visibility:hidden}
+.cavalos.is-loop .loop{visibility:visible}
+.cavalos.is-loop .intro{visibility:hidden}
 
 .info{margin-top:155px;align-items:start}
 .info .gap{margin-top:26px}

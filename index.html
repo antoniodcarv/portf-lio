@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="media/favicon.png">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}if(l!=='pt'&&l!=='en')l='en';var d=document.documentElement;d.className=l;d.lang=l==='pt'?'pt-BR':'en'})();</script>
 </head>
 <body class="home">
@@ -35,9 +35,8 @@
       <p class="contact"><a href="mailto:antoniodcarv@gmail.com"><span class="pt">Contato</span><span class="en">Contact</span></a></p>
     </div>
     <div class="cavalos" id="cavalos" aria-hidden="true">
-      <canvas width="1024" height="1104"></canvas>
-      <video class="intro" src="media/cavalo-01-stack.mp4" data-fallback="media/cavalo-01.webm" muted playsinline preload="auto"></video>
-      <video class="loop" src="media/cavalo-02-stack.mp4" data-fallback="media/cavalo-02.webm" muted loop playsinline preload="auto"></video>
+      <video class="intro" src="media/cavalo-01.mp4" autoplay muted playsinline preload="auto"></video>
+      <video class="loop" src="media/cavalo-02.mp4" muted loop playsinline preload="auto"></video>
     </div>
   </section>
 
@@ -63,81 +62,21 @@
 <script>
 (function(){
   var box=document.getElementById('cavalos'),
-      cv=box.querySelector('canvas'),
       intro=box.querySelector('.intro'),
       loop=box.querySelector('.loop'),
-      active=intro, done=false, gl=null;
-
-  function play(v){var p=v.play(); if(p&&p.catch)p.catch(function(){});}
-
-  function fallback(){
-    box.classList.add('fallback');
-    [intro,loop].forEach(function(v){v.src=v.dataset.fallback;v.load();});
-    var sw=function(){
-      if(done)return; done=true;
-      var show=function(){box.classList.add('is-loop');intro.pause();};
-      loop.addEventListener('playing',show,{once:true});
-      var p=loop.play(); if(p&&p.catch)p.catch(show);
-    };
-    intro.addEventListener('ended',sw);
-    intro.addEventListener('error',sw);
-    play(intro);
-  }
-
-  try{
-    gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});
-    if(!gl)throw 0;
-    var sh=function(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw 0;return o;};
-    var pr=gl.createProgram();
-    gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
-    gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;uniform sampler2D t;varying vec2 uv;void main(){vec3 c=texture2D(t,vec2(uv.x,uv.y*.5)).rgb;float a=texture2D(t,vec2(uv.x,.5+uv.y*.5)).r;gl_FragColor=vec4(min(c,vec3(a)),a);}'));
-    gl.linkProgram(pr);
-    if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw 0;
-    gl.useProgram(pr);
-    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-    var loc=gl.getAttribLocation(pr,'p');
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-    gl.clearColor(0,0,0,0);
-  }catch(e){gl=null;}
-  if(!gl){fallback();return;}
-
-  function draw(v){
-    if(v!==active||v.readyState<2)return;
-    try{
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v);
-      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-    }catch(e){}
-  }
-  function watch(v){
-    if(v.requestVideoFrameCallback){
-      var f=function(){draw(v);v.requestVideoFrameCallback(f);};
-      v.requestVideoFrameCallback(f);
-    }else{
-      var g=function(){if(!v.paused)draw(v);requestAnimationFrame(g);};
-      requestAnimationFrame(g);
-    }
-  }
-  watch(intro); watch(loop);
-
+      done=false;
   function swap(){
     if(done)return; done=true;
     loop.currentTime=0;
-    loop.addEventListener('playing',function(){active=loop;intro.pause();},{once:true});
-    play(loop);
+    var show=function(){box.classList.add('is-loop');intro.pause();};
+    loop.addEventListener('playing',show,{once:true});
+    var p=loop.play(); if(p&&p.catch)p.catch(show);
   }
   intro.addEventListener('ended',swap);
   intro.addEventListener('error',swap);
-  cv.addEventListener('webglcontextlost',function(e){e.preventDefault();});
-  play(intro);
+  var p=intro.play(); if(p&&p.catch)p.catch(function(){});
 })();
 </script>
-<script src="site.js"></script>
+<script src="site.js?v=3"></script>
 </body>
 </html>
