@@ -1,7 +1,5 @@
-// Idioma (EN / PT), player do YouTube e vídeos sob demanda.
 (function(){
   var d=document.documentElement;
-  // Troca de idioma
   document.querySelectorAll('.lang button').forEach(function(b){
     b.setAttribute('aria-pressed',d.className===b.dataset.lang);
     b.addEventListener('click',function(){
@@ -12,7 +10,6 @@
     });
   });
 
-  // YouTube: o player só funciona com o site hospedado (http/https).
   if(/^https?:$/.test(location.protocol)){
     document.querySelectorAll('[data-yt]').forEach(function(el){
       var f=document.createElement('iframe');
@@ -25,7 +22,6 @@
     });
   }
 
-  // Vídeos sem áudio, em loop: carregam e tocam só quando entram na tela.
   var vids=document.querySelectorAll('video[data-lazy]');
   function load(v){
     if(v.dataset.loaded)return; v.dataset.loaded='1';
