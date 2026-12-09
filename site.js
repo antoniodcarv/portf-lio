@@ -22,6 +22,23 @@
     });
   }
 
+  var ck=document.querySelectorAll('[data-clock]');
+  if(ck.length){
+    var tz='America/Sao_Paulo';
+    var o={timeZone:tz,weekday:'long',month:'short',day:'numeric',year:'numeric'};
+    var fEn=new Intl.DateTimeFormat('en-US',o);
+    var fPt=new Intl.DateTimeFormat('pt-BR',o);
+    var fT=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+    var parts=function(f,dt){var r={};f.formatToParts(dt).forEach(function(p){r[p.type]=p.value;});return r;};
+    var tick=function(){
+      var n=new Date(),t=fT.format(n),e=parts(fEn,n),p=parts(fPt,n);
+      var en=e.weekday+' '+e.month+' '+e.day+' '+e.year+', '+t;
+      var pt=p.weekday+', '+p.day+' '+p.month.replace('.','')+' '+p.year+', '+t;
+      ck.forEach(function(el){el.textContent=el.dataset.clock==='pt'?pt:en;});
+    };
+    tick(); setInterval(tick,1000);
+  }
+
   var vids=document.querySelectorAll('video[data-lazy]');
   function load(v){
     if(v.dataset.loaded)return; v.dataset.loaded='1';

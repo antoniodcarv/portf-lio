@@ -23,11 +23,15 @@ html.en .pt,html.pt .en{display:none}
 
 .hero{position:relative;padding:100px 20px 0}
 .hero h1{font-size:80px;line-height:80px;letter-spacing:-.5px;color:#db3e33}
-.cavalos{position:absolute;z-index:-1;left:0;top:115px;width:514px;mix-blend-mode:multiply;filter:brightness(1.02);aspect-ratio:1780/1920;pointer-events:none}
-.cavalos video{position:absolute;inset:0;width:100%;height:100%}
-.cavalos .loop{visibility:hidden}
-.cavalos.is-loop .loop{visibility:visible}
-.cavalos.is-loop .intro{visibility:hidden}
+.cavalos{position:absolute;z-index:1;left:0;top:115px;width:514px;aspect-ratio:1780/1920;pointer-events:none}
+.cavalos canvas{position:absolute;inset:0;width:100%;height:100%}
+.cavalos video{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0}
+.cavalos.fallback{z-index:-1;mix-blend-mode:multiply;filter:brightness(1.02)}
+.cavalos.fallback canvas{display:none}
+.cavalos.fallback video{inset:0;width:100%;height:100%;opacity:1}
+.cavalos.fallback .loop{visibility:hidden}
+.cavalos.fallback.is-loop .loop{visibility:visible}
+.cavalos.fallback.is-loop .intro{visibility:hidden}
 
 .info{margin-top:155px;align-items:start}
 .info .gap{margin-top:26px}
@@ -176,4 +180,19 @@ html.en .pt,html.pt .en{display:none}
 
 @media (min-width:561px){
   .sobre .texto{padding-top:58px}
+}
+
+.home .meta{position:absolute;left:64.5%;bottom:5px;font-size:14px;line-height:16px;white-space:nowrap}
+.home .meta .clock{font-variant-numeric:tabular-nums}
+.home .meta .contact{margin-top:34px}
+.home .meta a{text-decoration:none}
+.home .projetos{padding-top:190px}
+@media (max-width:1240px){
+  .home .meta{position:static;display:flex;gap:80px;align-items:flex-start;margin-top:150px}
+  .home .meta .contact{margin-top:0}
+  .home .projetos{padding-top:100px}
+}
+@media (max-width:560px){
+  .home .meta{margin-top:95px;font-size:12px;line-height:15px;gap:0;justify-content:space-between}
+  .home .projetos{padding-top:70px}
 }
