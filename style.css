@@ -172,8 +172,8 @@ html.en .pt,html.pt .en{display:none}
 }
 
 .sobre .texto .box:first-child{margin-top:0}
-.sobre .texto p:last-child{margin-top:40px}
+.sobre .texto > p:last-child{margin-top:70px}
 
 @media (min-width:561px){
-  .sobre .texto{padding-top:40px}
+  .sobre .texto{padding-top:58px}
 }
