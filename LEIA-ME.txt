@@ -3,6 +3,7 @@ Site Antonio de Carvalho — HTML estático
 Abrir: dê dois cliques em index.html (ou suba a pasta inteira para qualquer hospedagem).
 
 index.html   Home
+memorias.html   Projeto MEMORIAS Mixed Media Short Film
 arquitetura-em-versos.html   Projeto Arquitetura Em Versos
 lotr.html   Projeto LOTR Fan Short Film
 ilustracoes.html   Projeto Ilustrações & Animações
